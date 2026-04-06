@@ -13,9 +13,13 @@ export function useQuestionBank() {
   }
 
   function getRandomSelection(count: number): QuestionSet[] {
-    const active = getActiveQuestions()
-    const shuffled = [...active].sort(() => Math.random() - 0.5)
-    return shuffled.slice(0, Math.min(count, active.length))
+    const active = [...getActiveQuestions()]
+    // Fisher-Yates shuffle
+    for (let i = active.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [active[i], active[j]] = [active[j], active[i]]
+    }
+    return active.slice(0, Math.min(count, active.length))
   }
 
   return { allQuestions, getByNumber, getActiveQuestions, getRandomSelection }

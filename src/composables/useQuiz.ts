@@ -36,7 +36,7 @@ export function useQuiz(config: QuizConfig) {
     const part = currentSubPart.value
     if (part === 'verification') {
       return {
-        category: q.verification.type as string,
+        category: q.verification.type,
         question: q.verification.instruction,
         answer: q.verification.note ?? 'Vérification visuelle — évaluez-vous.',
         neutralized: q.verification.neutralized,

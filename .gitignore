@@ -3,3 +3,6 @@ dist
 *.local
 .DS_Store
 src/data/questions.json
+tsconfig.tsbuildinfo
+tsconfig.node.tsbuildinfo
+vite.config.d.ts

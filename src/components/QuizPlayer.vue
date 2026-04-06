@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import type { QuizConfig, QuizResult } from '../types/question'
 import { useQuiz } from '../composables/useQuiz'
 import FlashCard from './FlashCard.vue'
@@ -11,27 +10,23 @@ const emit = defineEmits<{
   quit: []
 }>()
 
-const { currentQuestion, currentCard, progress, scores, isComplete, evaluate } = useQuiz(props.config)
-
-const questionNumbers = computed(() =>
-  props.config.questionNumbers ?? []
-)
+const { questions, currentQuestion, currentCard, progress, scores, isComplete, evaluate } = useQuiz(props.config)
 
 function onEvaluate(correct: boolean) {
   evaluate(correct)
 
   if (isComplete.value) {
-    const total = scores.verification.total + scores.qser.total + scores.premierSecours.total
-    const correct = scores.verification.correct + scores.qser.correct + scores.premierSecours.correct
+    const totalQuestions = scores.verification.total + scores.qser.total + scores.premierSecours.total
+    const totalCorrect = scores.verification.correct + scores.qser.correct + scores.premierSecours.correct
 
     const result: QuizResult = {
       id: crypto.randomUUID(),
       date: new Date().toISOString(),
       mode: props.config.mode,
-      questionNumbers: questionNumbers.value,
+      questionNumbers: questions.value.map(q => q.number),
       scores: { ...scores },
-      totalCorrect: correct,
-      totalQuestions: total,
+      totalCorrect,
+      totalQuestions,
     }
     emit('complete', result)
   }
