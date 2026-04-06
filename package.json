@@ -1,0 +1,25 @@
+{
+  "name": "permis-b-quiz",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "parse": "npx tsx scripts/parse-questions.ts",
+    "dev": "npm run parse && vite",
+    "build": "npm run parse && vue-tsc -b && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.3",
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17",
+    "tsx": "^4.19.4",
+    "typescript": "~5.7.3",
+    "vite": "^6.3.1",
+    "vue-tsc": "^2.2.8"
+  }
+}
